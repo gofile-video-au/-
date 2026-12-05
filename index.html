@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>動画ページ</title>
+<title>動画風ページ</title>
 <style>
 * { box-sizing: border-box; }
 
@@ -60,10 +60,19 @@ body {
 <body>
 
 <div class="player">
-  <img src="thumbnail.png" alt="動画風サムネイル">
-  <button class="play" onclick="alert('これは動画風の画面です')">▶</button>
-  <div class="caption">動画風プレビュー</div>
+  <img src="thumbnail.png" alt="動画風プレビュー">
+  <button class="play" onclick="goToLink()">▶</button>
+  <div class="caption">タップして動画を再生する</div>
 </div>
+
+<script>
+// ▼ここに好きなリンクを入れる
+const destinationLink = "https://example.com";
+
+function goToLink() {
+  window.location.href = destinationLink;
+}
+</script>
 
 </body>
 </html>
