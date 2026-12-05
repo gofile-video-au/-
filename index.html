@@ -4,75 +4,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>動画風ページ</title>
-<style>
-* { box-sizing: border-box; }
+<title>キャンペーン案内</title>
 
-body {
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
   margin: 0;
+  width: 100%;
+  height: 100%;
   background: #000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
   font-family: sans-serif;
 }
 
-.player {
+.page {
   width: 100%;
-  max-width: 420px;
-  aspect-ratio: 9 / 16;
+  height: 100vh;
+  height: 100dvh;
   position: relative;
   overflow: hidden;
-  background: #222;
+  background-image: url("thumbnail.png");
+  background-size: cover;
+  background-position: center;
 }
 
-.player img {
+/* 画像全体をリンクにする */
+.page-link {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  position: relative;
+  text-decoration: none;
 }
 
-.play {
+/* 上部の案内 */
+.caption {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  color: white;
+  text-align: center;
+  font-size: 17px;
+  font-weight: bold;
+  text-shadow: 0 2px 6px #000;
+}
+
+/* 中央の案内ボタン */
+.open-button {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 75px;
-  height: 75px;
-  border: none;
-  border-radius: 50%;
-  background: #ffffffdd;
+  padding: 16px 24px;
+  border-radius: 30px;
+  background: #ffffffee;
   color: #111;
-  font-size: 35px;
-  cursor: pointer;
+  font-size: 17px;
+  font-weight: bold;
+  white-space: nowrap;
 }
 
-.caption {
-  position: absolute;
-  bottom: 20px;
-  left: 15px;
-  color: white;
-  text-shadow: 0 1px 5px black;
-}
 </style>
 </head>
+
 <body>
 
-<div class="player">
-  <img src="thumbnail.png" alt="動画風プレビュー">
-  <button class="play" onclick="goToLink()">▶</button>
-  <div class="caption">タップして動画を再生する</div>
+<div class="page">
+  <a
+    class="page-link"
+    href="https://lite.tiktok.com/t/ZS95Ux5uYjR1y-ZgA1m/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <div class="caption">
+      タップするとTikTok Liteキャンペーンへ移動します
+    </div>
+
+    <div class="open-button">
+      キャンペーンを開く
+    </div>
+  </a>
 </div>
-
-<script>
-// ▼ここに好きなリンクを入れる
-const destinationLink = "https://example.com";
-
-function goToLink() {
-  window.location.href = destinationLink;
-}
-</script>
 
 </body>
 </html>
